@@ -19,7 +19,7 @@ const MedicineList = ({ refresh }) => {
   const fetchMedicines = async () => {
     try {
       const res = await axios.get("https://localhost:7267/api/Medicine/GetAll");
-      setMedicines(res.data);
+      setMedicines(res.data.data);
     } catch (err) {
       console.error(err);
     }

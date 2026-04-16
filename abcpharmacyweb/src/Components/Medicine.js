@@ -36,8 +36,12 @@ const AddMedicine = ({ onSuccess }) => {
 
     const handleSubmit = async () => {
         try {
-            await axios.post("https://localhost:7267/api/Medicine/Add", form);
+            const res = await axios.post("https://localhost:7267/api/Medicine/Add", form);
             //alert("Medicine Added ✅");
+            if (res.data.statusCode === 300) {
+                alert(res.data.message);
+                return;
+            }
             onSuccess(); // refresh list
         } catch (err) {
             console.error(err);
